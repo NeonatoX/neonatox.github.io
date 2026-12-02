@@ -1,5 +1,6 @@
 ---
 import LangSwitcher from './LangSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import type { Locale } from '../utils/blog';
 
 interface Props {
@@ -40,19 +41,20 @@ const links = (['historia', 'filosofia', 'arquitectura', 'proyectos', 'blog', 'd
 ---
 
 <header class="sticky top-0 z-50 border-b border-line bg-canvas/85 backdrop-blur">
-  <div class="shell flex h-16 items-center justify-between gap-4">
+  <div class="shell flex h-16 items-center justify-between gap-3">
     <a href={`/${currentLang}/`} class="flex shrink-0 items-center text-ink" aria-label="Neonatox">
       <!-- El PNG ya incluye el logotipo: el nombre no se repite en texto. -->
-      <img src="/logo-on-light.png" alt="" width="491" height="120" class="h-7 w-auto" />
+      <img src="/logo-on-light.png" alt="" width="491" height="120" class="h-7 w-auto dark:hidden" />
+      <img src="/logo-on-dark.png" alt="" width="491" height="120" class="hidden h-7 w-auto dark:block" />
     </a>
 
-    <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Principal">
+    <nav class="hidden items-center lg:flex" aria-label="Principal">
       {links.map((link) => (
         <a
           href={link.href}
           aria-current={link.active ? 'page' : undefined}
           class:list={[
-            'rounded-md px-3 py-2 text-sm transition-colors',
+            'rounded-md px-2.5 py-2 text-sm transition-colors',
             link.active ? 'bg-surface font-medium text-ink' : 'text-body hover:bg-surface hover:text-ink',
           ]}
         >
@@ -62,6 +64,7 @@ const links = (['historia', 'filosofia', 'arquitectura', 'proyectos', 'blog', 'd
     </nav>
 
     <div class="flex items-center gap-2">
+      <ThemeToggle />
       <div class="hidden lg:block">
         <LangSwitcher currentLang={currentLang} langLinks={langLinks} />
       </div>
@@ -69,7 +72,7 @@ const links = (['historia', 'filosofia', 'arquitectura', 'proyectos', 'blog', 'd
         href={sourcesPortal}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-primary hidden whitespace-nowrap lg:inline-flex"
+        class="btn-primary hidden whitespace-nowrap px-4 lg:inline-flex"
       >
         {t.repositorio}
         <span aria-hidden="true">↗</span>

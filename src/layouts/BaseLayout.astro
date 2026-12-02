@@ -54,6 +54,58 @@ const skipLabel: Record<Locale, string> = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <!--
+      Tema (claro/oscuro). Se resuelve antes de pintar para que no haya
+      destello blanco: sin preferencia guardada manda el sistema operativo.
+    -->
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var KEY = 'nh-theme';
+        function stored() {
+          try {
+            var v = localStorage.getItem(KEY);
+            return v === 'dark' || v === 'light' ? v : null;
+          } catch (e) {
+            return null;
+          }
+        }
+        function system() {
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+        }
+        var api = {
+          current: function () {
+            return root.dataset.theme === 'dark' ? 'dark' : 'light';
+          },
+          apply: function (theme) {
+            root.dataset.theme = theme;
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1220' : '#ffffff');
+            document.dispatchEvent(new CustomEvent('nh:theme', { detail: theme }));
+          },
+          set: function (theme) {
+            try {
+              localStorage.setItem(KEY, theme);
+            } catch (e) {}
+            api.apply(theme);
+          },
+        };
+        window.__nhTheme = api;
+        api.apply(stored() || system());
+        // Sin preferencia guardada, el tema sigue al sistema en vivo.
+        if (window.matchMedia) {
+          var mq = window.matchMedia('(prefers-color-scheme: dark)');
+          if (mq.addEventListener) {
+            mq.addEventListener('change', function () {
+              if (!stored()) api.apply(system());
+            });
+          }
+        }
+      })();
+    </script>
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Variante para pestañas oscuras: mismo dibujo con el par de colores invertido. -->

@@ -19,24 +19,60 @@ const headings = {
   <!--
     Giscus: comentarios vía GitHub Discussions.
     data-mapping="pathname" vincula cada hilo a la URL del artículo (ideal para i18n).
+    El script se inyecta en cliente porque el tema del widget debe coincidir con
+    el del sitio desde el primer render: un data-theme fijo arrancaría siempre
+    en claro y luego saltaría al oscuro.
   -->
-  <script
-    is:inline
-    src="https://giscus.app/client.js"
-    data-repo="NeonatoX/neonatox.github.io"
-    data-repo-id="R_kgDOSgHVTQ"
-    data-category="General"
-    data-category-id="DIC_kwDOSgHVTc4DFr5W"
-    data-mapping="pathname"
-    data-strict="0"
-    data-reactions-enabled="1"
-    data-emit-metadata="0"
-    data-input-position="bottom"
-    data-theme="light"
-    data-lang={lang}
-    data-loading="lazy"
-    crossorigin="anonymous"
-    async
-  >
+  <div class="giscus" data-lang={lang}></div>
+
+  <script is:inline>
+    (function () {
+      var GISCUS = 'https://giscus.app';
+      var host = document.querySelector('.giscus');
+      if (!host) return;
+
+      function theme() {
+        return document.documentElement.dataset.theme === 'dark' ? 'dark_dimmed' : 'light';
+      }
+
+      var script = document.createElement('script');
+      script.src = GISCUS + '/client.js';
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+
+      var config = {
+        'data-repo': 'NeonatoX/neonatox.github.io',
+        'data-repo-id': 'R_kgDOSgHVTQ',
+        'data-category': 'General',
+        'data-category-id': 'DIC_kwDOSgHVTc4DFr5W',
+        'data-mapping': 'pathname',
+        'data-strict': '0',
+        'data-reactions-enabled': '1',
+        'data-emit-metadata': '0',
+        'data-input-position': 'bottom',
+        'data-theme': theme(),
+        'data-lang': host.getAttribute('data-lang') || 'es',
+        'data-loading': 'lazy',
+      };
+
+      Object.keys(config).forEach(function (key) {
+        script.setAttribute(key, config[key]);
+      });
+      host.appendChild(script);
+
+      function apply() {
+        var frame = document.querySelector('iframe.giscus-frame');
+        if (frame && frame.contentWindow) {
+          frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme() } } }, GISCUS);
+        }
+      }
+
+      // Giscus avisa cuando monta el iframe: ese es el momento de fijar el tema.
+      window.addEventListener('message', function (event) {
+        if (event.origin !== GISCUS) return;
+        if (event.data && event.data.giscus) apply();
+      });
+      document.addEventListener('nh:theme', apply);
+    })();
   </script>
 </section>

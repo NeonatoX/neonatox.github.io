@@ -385,7 +385,7 @@ Opcional, pero consistente
 ### v1.2 (Prioridad Media)
 
 1.  **Buscador del blog**: Ya implementado en cliente, insensible a acentos (✅); el buscador de docs podría usar Pagefind
-2.  **Modo oscuro/claro**: Toggle persistente con `localStorage`
+2.  **Modo oscuro/claro**: Híbrido: arranca según el sistema y el toggle guarda la preferencia en `localStorage` (`nh-theme`) (✅)
 3.  **RSS feeds**: Por idioma, para el blog (✅ — `/es/blog/rss.xml`, `/en/blog/rss.xml`, `/pt/blog/rss.xml`)
 4.  **Analytics ligero**: Plausible o Fathom (privacy-first)
 
