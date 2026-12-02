@@ -39,7 +39,7 @@ const links = (['historia', 'filosofia', 'arquitectura', 'proyectos', 'blog', 'd
 });
 ---
 
-<header class="sticky top-0 z-50 border-b border-line bg-white/85 backdrop-blur">
+<header class="sticky top-0 z-50 border-b border-line bg-canvas/85 backdrop-blur">
   <div class="shell flex h-16 items-center justify-between gap-4">
     <a href={`/${currentLang}/`} class="flex shrink-0 items-center text-ink" aria-label="Neonatox">
       <!-- El PNG ya incluye el logotipo: el nombre no se repite en texto. -->
@@ -89,7 +89,7 @@ const links = (['historia', 'filosofia', 'arquitectura', 'proyectos', 'blog', 'd
     </div>
   </div>
 
-  <div id={menuId} class="hidden border-t border-line bg-white lg:hidden">
+  <div id={menuId} class="hidden border-t border-line bg-canvas lg:hidden">
     <div class="shell flex flex-col gap-1 py-4">
       {links.map((link) => (
         <a

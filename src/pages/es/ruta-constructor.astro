@@ -24,11 +24,11 @@ const t = dict.es;
         
         <div class="space-y-10">
           <div class="relative pl-16 sm:pl-20">
-            <div class="absolute left-6 h-4 w-4 rounded-full border-4 border-white bg-accent"></div>
+            <div class="absolute left-6 h-4 w-4 rounded-full border-4 border-canvas bg-accent"></div>
             <h2 class="h2 mb-2">El punto cero</h2>
             <p class="mb-4 text-muted">Todo comenzó con una pregunta: ¿qué hay dentro de Linux?</p>
             
-            <div class="rounded-md border border-line bg-white p-4">
+            <div class="rounded-md border border-line bg-canvas p-4">
               <p class="text-sm text-body">
                 No había NeonatOx. No había paquetes. Solo había un Linux From Scratch (LFS) 
                 como base y la decisión de que systemd sería el init. Nada de chroot, 
@@ -38,11 +38,11 @@ const t = dict.es;
           </div>
 
           <div class="relative pl-16 sm:pl-20">
-            <div class="absolute left-6 h-4 w-4 rounded-full border-4 border-white bg-accent"></div>
+            <div class="absolute left-6 h-4 w-4 rounded-full border-4 border-canvas bg-accent"></div>
             <h2 class="h2 mb-2">Toolchain: el compilador que se compila a sí mismo</h2>
             <p class="mb-4 text-muted">Lo primero que se construye en LFS es lo que construye todo lo demás.</p>
             
-            <div class="rounded-md border border-line bg-white p-4">
+            <div class="rounded-md border border-line bg-canvas p-4">
               <p class="mb-3 text-sm text-muted">La cadena quedó así:</p>
               <ul class="space-y-2 font-mono text-sm text-body">
                 <li><span class="text-accent">→</span> Binutils - ensamblador y linker</li>
@@ -59,11 +59,11 @@ const t = dict.es;
           </div>
 
           <div class="relative pl-16 sm:pl-20">
-            <div class="absolute left-6 h-4 w-4 rounded-full border-4 border-white bg-accent"></div>
+            <div class="absolute left-6 h-4 w-4 rounded-full border-4 border-canvas bg-accent"></div>
             <h2 class="h2 mb-2">Sistema base: las herramientas esenciales</h2>
             <p class="mb-4 text-muted">Con el toolchain listo, se compiló todo lo que hace falta para un sistema usable.</p>
             
-            <div class="rounded-md border border-line bg-white p-4">
+            <div class="rounded-md border border-line bg-canvas p-4">
               <ul class="space-y-2 font-mono text-sm text-body">
                 <li><span class="text-accent">→</span> M4, Ncurses, Bash, Coreutils, Diffutils...</li>
                 <li><span class="text-accent">→</span> GMP, MPFR, MPC (matemáticas para GCC)</li>
@@ -79,11 +79,11 @@ const t = dict.es;
           </div>
 
           <div class="relative pl-16 sm:pl-20">
-            <div class="absolute left-6 h-4 w-4 rounded-full border-4 border-white bg-accent"></div>
+            <div class="absolute left-6 h-4 w-4 rounded-full border-4 border-canvas bg-accent"></div>
             <h2 class="h2 mb-2">Init, red y bootloader</h2>
             <p class="mb-4 text-muted">El sistema que arranca. systemd, el kernel, GRUB.</p>
             
-            <div class="rounded-md border border-line bg-white p-4">
+            <div class="rounded-md border border-line bg-canvas p-4">
               <ul class="space-y-2 font-mono text-sm text-body">
                 <li><span class="text-accent">→</span> Systemd - el init, servicios, logging</li>
                 <li><span class="text-accent">→</span> Linux Kernel 6.x - compilado a medida</li>
@@ -98,11 +98,11 @@ const t = dict.es;
           </div>
 
           <div class="relative pl-16 sm:pl-20">
-            <div class="absolute left-6 h-4 w-4 rounded-full border-4 border-white bg-accent"></div>
+            <div class="absolute left-6 h-4 w-4 rounded-full border-4 border-canvas bg-accent"></div>
             <h2 class="h2 mb-2">nhopkg: el gestor de paquetes propio</h2>
             <p class="mb-4 text-muted">De LFS a Neonatox: se necesitaba un gestor que enseñara.</p>
             
-            <div class="rounded-md border border-line bg-white p-4">
+            <div class="rounded-md border border-line bg-canvas p-4">
               <p class="mb-3 text-sm text-body">
                 nhopkg no solo instala paquetes. Cada paquete es un documento. 
                 El archivo <code>nhoid</code> contiene metadatos, dependencias, scripts de build.
@@ -116,11 +116,11 @@ const t = dict.es;
           </div>
 
           <div class="relative pl-16 sm:pl-20">
-            <div class="absolute left-6 h-4 w-4 rounded-full border-4 border-white bg-accent"></div>
+            <div class="absolute left-6 h-4 w-4 rounded-full border-4 border-canvas bg-accent"></div>
             <h2 class="h2 mb-2">El ecosistema: Live Boot + Installer</h2>
             <p class="mb-4 text-muted">Un sistema que no se puede distribuir no sirve.</p>
             
-            <div class="rounded-md border border-line bg-white p-4">
+            <div class="rounded-md border border-line bg-canvas p-4">
               <ul class="space-y-2 font-mono text-sm text-body">
                 <li><span class="text-accent">→</span> neonatox-live-boot - genera ISOs con SquashFS</li>
                 <li><span class="text-accent">→</span> neonatox-installer - instala el sistema en disco</li>

@@ -215,7 +215,7 @@ const jsonLd = {
             {older ? (
               <a
                 href={getBlogPostPath(lang, getSlugFromSlug(older.slug))}
-                class="card-interactive rounded-card border border-line bg-white p-5"
+                class="card-interactive rounded-card border border-line bg-canvas p-5"
               >
                 <span class="eyebrow">{t.previous}</span>
                 <span class="mt-1 block font-semibold text-ink">{older.data.title}</span>
@@ -226,7 +226,7 @@ const jsonLd = {
             {newer && (
               <a
                 href={getBlogPostPath(lang, getSlugFromSlug(newer.slug))}
-                class="card-interactive rounded-card border border-line bg-white p-5 text-left sm:text-right"
+                class="card-interactive rounded-card border border-line bg-canvas p-5 text-left sm:text-right"
               >
                 <span class="eyebrow">{t.next}</span>
                 <span class="mt-1 block font-semibold text-ink">{newer.data.title}</span>
