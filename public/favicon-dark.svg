@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Neonatox — icono para fondos oscuros (pestaña oscura).
+  Pareja: favicon.svg. Mantener la misma geometría en ambos.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="25mm" height="25mm" viewBox="0 0 25 25.000001" role="img" aria-label="Neonatox">
+  <g transform="translate(-86.548104,-130.04603)">
+    <ellipse fill="#ffffff" id="path1" cx="99.138382" cy="143.96935" rx="7.7060208" ry="6.8601751" />
+    <ellipse fill="#1e1e1e" id="path2" cx="99.16864" cy="143.89265" rx="6.5187793" ry="5.6361842" />
+    <ellipse fill="#ffffff" id="path1-8" cx="98.161308" cy="147.29626" rx="2.4728758" ry="1.1377027" />
+    <ellipse fill="#1e1e1e" id="path2-7" cx="98.095085" cy="147.28464" rx="1.1686052" ry="0.50259376" />
+    <ellipse fill="#ffffff" id="path3" cx="-35.868382" cy="177.75298" rx="1.2508504" ry="0.67651063" transform="matrix(0.78323392,-0.62172713,0.72836245,0.68519204,0,0)" />
+    <ellipse fill="#ffffff" id="path3-2" cx="-172.21585" cy="54.199741" rx="1.2508504" ry="0.67651063" transform="matrix(-0.78323392,-0.62172713,-0.72836245,0.68519204,0,0)" />
+    <g id="g5" transform="matrix(0.49110891,0,0,0.34307886,45.77765,97.449657)">
+      <g id="g6" transform="matrix(0.91822337,0.31597582,-0.49644888,0.91822337,106.99665,10.82841)">
+        <ellipse fill="#ffffff" id="path5" cx="68.561867" cy="91.67276" rx="4.4716806" ry="9.1962471" />
+        <ellipse fill="#1e1e1e" id="path5-2" cx="68.359245" cy="91.759987" rx="2.7302024" ry="6.3126183" />
+      </g>
+      <g id="g6-7" transform="matrix(-0.91822337,0.31597582,0.49644888,0.91822337,110.70555,10.363398)">
+        <ellipse fill="#ffffff" id="path5-0" cx="68.561867" cy="91.67276" rx="4.4716806" ry="9.1962471" />
+        <ellipse fill="#1e1e1e" id="path5-2-9" cx="68.359245" cy="91.759987" rx="2.7302024" ry="6.3126183" />
+      </g>
+    </g>
+  </g>
+</svg>
