@@ -4,41 +4,41 @@ import PackageMetrics from '../../../components/PackageMetrics.astro';
 ---
 
 <BaseLayout title="Sources - Package repository" description="GitLab repository with source packages" lang="en">
-  <section class="py-20 px-4">
-    <div class="max-w-4xl mx-auto">
-      <div class="flex items-center gap-4 mb-8">
-        <a href="/en/proyectos" class="text-cyan-500 hover:text-cyan-700">← Projects</a>
+  <section class="section">
+    <div class="content">
+      <div class="mb-6 flex items-center gap-4">
+        <a href="/en/proyectos" class="link">← Projects</a>
       </div>
 
-      <div class="flex items-center gap-4 mb-8">
-        <div class="w-16 h-16 bg-red-500/20 rounded-xl flex items-center justify-center text-4xl">📚</div>
+      <div class="mb-6 flex items-center gap-4">
+        <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-surface text-3xl grayscale">📚</div>
         <div>
-          <h1 class="text-4xl font-bold text-red-600">neonatox-sources</h1>
-          <p class="text-xl text-red-600/70">Source package repository</p>
+          <h1 class="h1">neonatox-sources</h1>
+          <p class="lead mt-1">Source package repository</p>
         </div>
       </div>
 
-      <div class="flex gap-4 mb-8">
-        <a href="https://neonatox-sources.gitlab.io/" target="_blank" rel="noopener noreferrer" class="bg-red-500 hover:bg-red-400 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
+      <div class="mb-6 flex flex-wrap items-center gap-3">
+        <a href="https://neonatox-sources.gitlab.io/" target="_blank" rel="noopener noreferrer" class="btn-primary">
           View repository →
         </a>
-        <span class="bg-cyan-500/10 text-cyan-600 px-3 py-2 rounded-lg text-sm">Portal</span>
+        <span class="badge-accent px-3 py-2">Portal</span>
       </div>
 
-      <div class="bg-gray-100 p-6 rounded-lg border border-gray-200 mb-12">
-        <h2 class="text-2xl font-semibold text-red-300 mb-4">Description</h2>
-        <p class="text-gray-600">
+      <div class="card-muted mb-8">
+        <h2 class="h2 mb-3">Description</h2>
+        <p class="text-body">
           GitLab repository with source packages constantly updated. It forms the build base of Neonatox.
         </p>
-        <p class="text-gray-600 mt-4">
+        <p class="mt-4 text-body">
           Here you will find all the necessary files to compile each package of the system, including build scripts, patches and metadata.
         </p>
       </div>
 
       <PackageMetrics />
 
-      <div class="bg-red-500/10 border border-red-500/30 rounded-lg p-6 mt-12">
-        <p class="text-red-300">
+      <div class="callout-accent mt-10">
+        <p class="text-accent">
           <strong>Note:</strong> This repository is read-only for reference. Packages are built locally using nhopkg.
         </p>
       </div>

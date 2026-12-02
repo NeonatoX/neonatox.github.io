@@ -3,84 +3,84 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Filosofía" description="La filosofía de Neonatox: aprender construyendo, no usando sin entender." lang="es">
-  <section class="py-16 px-4">
-    <div class="max-w-3xl mx-auto">
-      <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 mb-12 text-center">Filosofía</h1>
+  <section class="section">
+    <div class="mx-auto w-full max-w-3xl px-5 sm:px-6">
+      <h1 class="h1 mb-10 text-center">Filosofía</h1>
 
-      <article class="space-y-12">
+      <article class="prose-post mx-auto">
 
         <!-- NO ES OTRA DISTRO -->
         <section>
-          <h2 class="text-2xl font-bold text-gray-900 mb-4">No es otra distro</h2>
-          <p class="text-gray-600">Neonatox no pretende ser la mejor distribución.<br /><strong>Pretende ser honesta y transparente.</strong></p>
+          <h2 class="h2 mb-3">No es otra distro</h2>
+          <p class="text-body">Neonatox no pretende ser la mejor distribución.<br /><strong>Pretende ser honesta y transparente.</strong></p>
         </section>
 
-        <hr class="border-gray-200" />
+        <hr class="border-line" />
 
         <!-- LA CAJA NEGRA -->
         <section>
-          <h2 class="text-2xl font-bold text-gray-900 mb-4">La caja negra</h2>
-          <p class="text-gray-600">Las distribuciones modernas son increíblemente cómodas. Las instalás en minutos y todo "simplemente funciona".</p>
-          <p class="text-gray-600 mt-4">
+          <h2 class="h2 mb-3">La caja negra</h2>
+          <p class="text-body">Las distribuciones modernas son increíblemente cómodas. Las instalás en minutos y todo "simplemente funciona".</p>
+          <p class="mt-4 text-body">
             Pero detrás de esa comodidad hay una <strong>caja negra</strong>: miles de líneas de código que no entiendes, servicios que inician sin que lo sepas, paquetes precompilados cuyo origen ignorás.
           </p>
-          <p class="text-gray-600 mt-4">No hay nada malo en usar esa comodidad.<br /><strong>Pero si tu objetivo es dominar Linux, tienes que abrir la caja.</strong></p>
+          <p class="mt-4 text-body">No hay nada malo en usar esa comodidad.<br /><strong>Pero si tu objetivo es dominar Linux, tienes que abrir la caja.</strong></p>
         </section>
 
-        <hr class="border-gray-200" />
+        <hr class="border-line" />
 
         <!-- CONSTRUIR PARA COMPRENDER -->
         <section>
-          <h2 class="text-2xl font-bold text-gray-900 mb-4">Construir para comprender</h2>
-          <p class="text-gray-600">Linux From Scratch no es solo una guía. Es una experiencia transformadora.</p>
-          <p class="text-gray-600 mt-4">
+          <h2 class="h2 mb-3">Construir para comprender</h2>
+          <p class="text-body">Linux From Scratch no es solo una guía. Es una experiencia transformadora.</p>
+          <p class="mt-4 text-body">
             Compilar GCC te enseña cómo nace un compilador.<br />
             Construir Glibc te muestra qué realmente sostiene un sistema Linux.<br />
             Configurar systemd te obliga a entender el arranque del sistema.
           </p>
-          <p class="text-gray-600 mt-4">
+          <p class="mt-4 text-body">
             Neonatox toma esa filosofía de LFS y la lleva al mundo moderno: aprendizaje profundo + herramientas prácticas (gestor de paquetes propio, scripts claros y reproducibles).
           </p>
         </section>
 
-        <hr class="border-gray-200" />
+        <hr class="border-line" />
 
         <!-- EL GESTOR DE PAQUETES QUE ENSEÑA -->
         <section>
-          <h2 class="text-2xl font-bold text-gray-900 mb-4">El gestor de paquetes que enseña</h2>
-          <p class="text-gray-600"><strong>nhopkg</strong> no solo instala paquetes.<br />Cada paquete es un documento de aprendizaje.</p>
-          <p class="text-gray-600 mt-4">Al abrir un <code class="bg-gray-200 px-2 py-0.5 rounded text-cyan-700">*.srcnho</code> ves explícitamente:</p>
-          <ul class="list-disc list-inside text-gray-600 space-y-1 mt-2">
+          <h2 class="h2 mb-3">El gestor de paquetes que enseña</h2>
+          <p class="text-body"><strong>nhopkg</strong> no solo instala paquetes.<br />Cada paquete es un documento de aprendizaje.</p>
+          <p class="mt-4 text-body">Al abrir un <code class="rounded bg-surface px-1.5 py-0.5 text-ink">*.srcnho</code> ves explícitamente:</p>
+          <ul class="mt-2 list-disc space-y-1 pl-5 text-body">
             <li>Dependencias de compilación vs. runtime</li>
             <li>Scripts de build claros y comentados</li>
             <li>Metadatos transparentes</li>
           </ul>
-          <p class="text-gray-600 mt-4">Un paquete en Neonatox no es solo software. Es <strong>conocimiento</strong>.</p>
+          <p class="mt-4 text-body">Un paquete en Neonatox no es solo software. Es <strong>conocimiento</strong>.</p>
         </section>
 
-        <hr class="border-gray-200" />
+        <hr class="border-line" />
 
         <!-- ¿PARA QUIÉN ES NEONATOX? -->
         <section>
-          <h2 class="text-2xl font-bold text-gray-900 mb-4">¿Para quién es Neonatox?</h2>
-          <p class="text-gray-600">Si buscas algo que instales y olvides, probablemente Neonatox no es para ti.</p>
-          <p class="text-gray-600 mt-6">Pero si alguna vez te hiciste estas preguntas:</p>
-          <ul class="list-disc list-inside text-gray-600 space-y-1 mt-4">
-            <li>¿Qué pasa realmente cuando ejecuto <code class="bg-gray-200 px-2 py-0.5 rounded text-cyan-700">systemctl start</code>?</li>
+          <h2 class="h2 mb-3">¿Para quién es Neonatox?</h2>
+          <p class="text-body">Si buscas algo que instales y olvides, probablemente Neonatox no es para ti.</p>
+          <p class="mt-6 text-body">Pero si alguna vez te hiciste estas preguntas:</p>
+          <ul class="mt-4 list-disc space-y-1 pl-5 text-body">
+            <li>¿Qué pasa realmente cuando ejecuto <code class="rounded bg-surface px-1.5 py-0.5 text-ink">systemctl start</code>?</li>
             <li>¿Por qué este paquete trae 47 dependencias?</li>
             <li>¿Cómo se compila GCC desde cero?</li>
             <li>¿Qué está haciendo el sistema durante el arranque?</li>
           </ul>
-          <p class="text-cyan-400 font-medium mt-6 text-lg">Entonces sí. Bienvenido.</p>
+          <p class="mt-6 text-lg font-medium text-accent">Entonces sí. Bienvenido.</p>
         </section>
 
       </article>
 
-      <div class="mt-12 flex gap-4">
-        <a href="/es/arquitectura" class="bg-cyan-500 hover:bg-cyan-400 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+        <a href="/es/arquitectura" class="btn-primary">
           Ver la arquitectura
         </a>
-        <a href="/es/ruta-constructor" class="border border-cyan-500 text-cyan-400 hover:bg-cyan-500/10 font-semibold px-6 py-3 rounded-lg transition-colors">
+        <a href="/es/ruta-constructor" class="btn-secondary">
           Empezar la ruta
         </a>
       </div>

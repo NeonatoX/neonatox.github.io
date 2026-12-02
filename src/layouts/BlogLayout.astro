@@ -92,31 +92,6 @@ const jsonLd = {
 };
 ---
 
-<style is:global>
-  /* Bloques de codigo: Astro ya aplica resaltado (Shiki), aqui solo se
-     ajustan los detalles que chocan con la tipografia del blog. */
-  article pre {
-    padding: 1rem;
-    border-radius: 0.5rem;
-    margin: 1.5rem 0;
-    font-size: 0.875rem;
-    line-height: 1.6;
-  }
-  /* El `code` dentro del `pre` no debe heredar el chip gris claro del blog. */
-  article pre code {
-    background: transparent !important;
-    color: inherit !important;
-    padding: 0 !important;
-    border-radius: 0 !important;
-    font-size: inherit !important;
-  }
-  /* Los saltos al ancla del TOC no quedan tapados por el header sticky. */
-  .prose-post h2,
-  .prose-post h3 {
-    scroll-margin-top: 5.5rem;
-  }
-</style>
-
 <BaseLayout
   title={post.data.title}
   description={post.data.description}
@@ -136,22 +111,22 @@ const jsonLd = {
     <meta property="article:tag" content={tag} slot="head" />
   ))}
 
-  <article class="max-w-5xl mx-auto px-4 py-12 md:py-16">
-    <a href={getBlogPath(lang)} class="text-cyan-500 hover:text-cyan-700 mb-8 inline-block">{t.backToBlog}</a>
+  <div class="content py-12 md:py-16">
+    <a href={getBlogPath(lang)} class="link mb-8 inline-block">{t.backToBlog}</a>
 
     <header class="mb-10">
-      <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{post.data.title}</h1>
+      <h1 class="h1 mb-4">{post.data.title}</h1>
 
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-gray-500">
+      <div class="meta flex flex-wrap items-center gap-x-3 gap-y-2">
         <time datetime={published}>{formatDate(post.data.pubDate, lang)}</time>
-        <span class="text-gray-400" aria-hidden="true">·</span>
+        <span class="text-line" aria-hidden="true">·</span>
         <span>{readingTime} {t.readingTime}</span>
-        <span class="text-gray-400" aria-hidden="true">·</span>
+        <span class="text-line" aria-hidden="true">·</span>
         <span>{t.by} {post.data.author}</span>
         <button
           id="copy-link-btn"
           type="button"
-          class="inline-flex items-center gap-1 text-xs text-gray-400 transition hover:text-cyan-600"
+          class="inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-accent"
           data-url={canonicalUrl}
           data-copy={t.copyLink}
           data-copied={t.copied}
@@ -164,7 +139,7 @@ const jsonLd = {
       </div>
 
       {post.data.updatedDate && (
-        <p class="mt-2 text-sm text-gray-400">
+        <p class="meta mt-2">
           {t.updatedOn} <time datetime={modified}>{formatDate(post.data.updatedDate, lang)}</time>
         </p>
       )}
@@ -174,7 +149,7 @@ const jsonLd = {
           {tags.map((tag) => (
             <a
               href={getTagPath(lang, tag)}
-              class="bg-gray-100 text-gray-600 px-2.5 py-1 rounded-full text-xs font-medium transition hover:bg-cyan-500 hover:text-white"
+              class="badge transition-colors hover:border-accent/40 hover:text-accent"
             >
               #{tag}
             </a>
@@ -187,31 +162,31 @@ const jsonLd = {
       <img
         src={post.data.cover}
         alt={post.data.coverAlt ?? post.data.title}
-        class="mt-2 mb-10 max-h-[32rem] w-full rounded-xl object-cover"
+        class="mb-10 max-h-[32rem] w-full rounded-card border border-line object-cover"
         loading="eager"
       />
     )}
 
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]">
       <div class="min-w-0">
-        <div class="lg:hidden">
+        <div class="mb-6 lg:hidden">
           <TableOfContents headings={headings} label={t.toc} variant="mobile" />
         </div>
 
-        <div class="prose-post mt-6 max-w-none text-gray-700 leading-relaxed [&_h2]:text-gray-900 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:mt-12 [&_h2]:mb-4 [&_h3]:text-gray-900 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-8 [&_h3]:mb-3 [&_p]:mb-5 [&_a]:text-cyan-600 [&_a:hover]:text-cyan-500 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_li]:mb-1 [&_hr]:border-gray-200 [&_hr]:my-10 [&_code]:bg-gray-100 [&_code]:text-emerald-700 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-sm [&_strong]:text-gray-900 [&_blockquote]:border-l-4 [&_blockquote]:border-cyan-500 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-gray-500 [&_blockquote]:my-6 [&_blockquote]:text-lg">
+        <article class="prose-post">
           <Content />
-        </div>
+        </article>
 
         {otherTranslations.length > 0 && (
-          <aside class="mt-10 rounded-xl border border-gray-200 bg-gray-50 p-5 text-sm text-gray-500">
-            <p class="font-medium text-gray-900">{t.availableIn}:</p>
+          <aside class="callout mt-10 text-sm">
+            <p class="font-medium text-ink">{t.availableIn}:</p>
             <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
               {otherTranslations.map(([locale, translation]) => (
                 <li>
                   <a
                     href={getBlogPostPath(locale, getSlugFromSlug(translation.slug))}
                     hreflang={locale}
-                    class="font-medium text-cyan-600 hover:underline"
+                    class="link font-medium"
                   >
                     {languageNames[locale]}
                   </a>
@@ -223,8 +198,8 @@ const jsonLd = {
 
         {related.length > 0 && (
           <section class="mt-12">
-            <h2 class="text-lg font-bold text-gray-900 mb-4">{t.relatedPosts}</h2>
-            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-1">
+            <h2 class="h3 mb-4">{t.relatedPosts}</h2>
+            <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-1">
               {related.map((relatedPost) => (
                 <BlogCard post={relatedPost} lang={lang} t={t} />
               ))}
@@ -233,19 +208,28 @@ const jsonLd = {
         )}
 
         {(older || newer) && (
-          <nav class="mt-12 grid gap-4 border-t border-gray-200 pt-8 sm:grid-cols-2" aria-label={t.previous + ' / ' + t.next}>
+          <nav
+            class="mt-12 grid gap-4 border-t border-line pt-8 sm:grid-cols-2"
+            aria-label={t.previous + ' / ' + t.next}
+          >
             {older ? (
-              <a href={getBlogPostPath(lang, getSlugFromSlug(older.slug))} class="rounded-xl border border-gray-200 bg-white p-5 transition hover:border-cyan-400/60 hover:shadow-sm">
-                <span class="text-xs font-semibold uppercase tracking-wide text-gray-400">{t.previous}</span>
-                <span class="mt-1 block font-semibold text-gray-900">{older.data.title}</span>
+              <a
+                href={getBlogPostPath(lang, getSlugFromSlug(older.slug))}
+                class="card-interactive rounded-card border border-line bg-white p-5"
+              >
+                <span class="eyebrow">{t.previous}</span>
+                <span class="mt-1 block font-semibold text-ink">{older.data.title}</span>
               </a>
             ) : (
               <span></span>
             )}
             {newer && (
-              <a href={getBlogPostPath(lang, getSlugFromSlug(newer.slug))} class="rounded-xl border border-gray-200 bg-white p-5 text-left transition hover:border-cyan-400/60 hover:shadow-sm sm:text-right">
-                <span class="text-xs font-semibold uppercase tracking-wide text-gray-400">{t.next}</span>
-                <span class="mt-1 block font-semibold text-gray-900">{newer.data.title}</span>
+              <a
+                href={getBlogPostPath(lang, getSlugFromSlug(newer.slug))}
+                class="card-interactive rounded-card border border-line bg-white p-5 text-left sm:text-right"
+              >
+                <span class="eyebrow">{t.next}</span>
+                <span class="mt-1 block font-semibold text-ink">{newer.data.title}</span>
               </a>
             )}
           </nav>
@@ -262,7 +246,7 @@ const jsonLd = {
     <div class="mt-16">
       <CommentSection lang={lang} />
     </div>
-  </article>
+  </div>
 </BaseLayout>
 
 <script>

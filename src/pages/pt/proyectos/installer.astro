@@ -5,52 +5,52 @@ const t = dict.pt;
 ---
 
 <BaseLayout title="Installer - Instalador modular" description="Framework de instalação modular baseado em estado" lang="pt">
-  <section class="py-20 px-4">
-    <div class="max-w-4xl mx-auto">
-      <div class="flex items-center gap-4 mb-8">
-        <a href="/pt/proyectos" class="text-cyan-500 hover:text-cyan-700">← Projetos</a>
+  <section class="section">
+    <div class="content">
+      <div class="mb-6 flex items-center gap-4">
+        <a href="/pt/proyectos" class="link">← Projetos</a>
       </div>
 
-      <div class="flex items-center gap-4 mb-8">
-        <div class="w-16 h-16 bg-yellow-500/20 rounded-xl flex items-center justify-center text-4xl">⚙️</div>
+      <div class="mb-6 flex items-center gap-4">
+        <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-surface text-3xl grayscale">⚙️</div>
         <div>
-          <h1 class="text-4xl font-bold text-yellow-400">Neonatox Installer</h1>
-          <p class="text-xl text-yellow-400/70">Framework de instalação modular</p>
+          <h1 class="h1">Neonatox Installer</h1>
+          <p class="lead mt-1">Framework de instalação modular</p>
         </div>
       </div>
 
-      <div class="flex gap-4 mb-8">
-        <a href="https://github.com/neonatox/neonatox-installer" target="_blank" class="bg-yellow-500 hover:bg-yellow-400 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
+      <div class="mb-6 flex flex-wrap items-center gap-3">
+        <a href="https://github.com/neonatox/neonatox-installer" target="_blank" class="btn-primary">
           {t.verRepos} →
         </a>
-        <span class="bg-yellow-500/20 text-yellow-400 px-3 py-2 rounded-lg text-sm">{t.experimental}</span>
+        <span class="badge px-3 py-2">{t.experimental}</span>
       </div>
 
-      <div class="bg-gray-100 p-6 rounded-lg border border-gray-200 mb-8">
-        <h2 class="text-2xl font-semibold text-yellow-300 mb-4">Descrição</h2>
-        <p class="text-gray-600">
+      <div class="card-muted mb-6">
+        <h2 class="h2 mb-3">Descrição</h2>
+        <p class="text-body">
           Framework de instalação portátil, modular e baseado em estado, projetado para sistemas live 
           gerados com <strong>neonatox-live-boot</strong>.
         </p>
-        <p class="text-gray-600 mt-4">
+        <p class="mt-4 text-body">
           O instalador <strong>não é um script monolônico</strong>, mas um conjunto de micro-aplicações 
           que trabalham independentemente, armazenam estado em arquivos `.conf` + `.ok`, e podem 
           ser chamadas de CLI, TUI ou GUI.
         </p>
       </div>
 
-      <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 mb-8">
-        <h3 class="text-xl font-semibold text-yellow-300 mb-4">Micro-aplicações</h3>
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
-          <div class="bg-white p-3 rounded"><span class="text-yellow-400">partctl</span><p class="text-gray-400 text-xs">Partições</p></div>
-          <div class="bg-white p-3 rounded"><span class="text-yellow-400">localectl</span><p class="text-gray-400 text-xs">Locale/Teclado</p></div>
-          <div class="bg-white p-3 rounded"><span class="text-yellow-400">timectl</span><p class="text-gray-400 text-xs">Fuso horário</p></div>
-          <div class="bg-white p-3 rounded"><span class="text-yellow-400">usersctl</span><p class="text-gray-400 text-xs">Usuários</p></div>
-          <div class="bg-white p-3 rounded"><span class="text-yellow-400">fstabctl</span><p class="text-gray-400 text-xs">fstab</p></div>
-          <div class="bg-white p-3 rounded"><span class="text-yellow-400">bootctl</span><p class="text-gray-400 text-xs">Bootloader</p></div>
-          <div class="bg-white p-3 rounded"><span class="text-yellow-400">systemid</span><p class="text-gray-400 text-xs">Hostname</p></div>
-          <div class="bg-white p-3 rounded"><span class="text-yellow-400">sysconfig</span><p class="text-gray-400 text-xs">Config sistema</p></div>
-          <div class="bg-white p-3 rounded"><span class="text-yellow-400">distroinfo</span><p class="text-gray-400 text-xs">OS release</p></div>
+      <div class="card mb-6">
+        <h3 class="h3 mb-3">Micro-aplicações</h3>
+        <div class="grid grid-cols-2 gap-3 text-sm md:grid-cols-3">
+          <div class="rounded-md border border-line bg-white p-3"><span class="text-accent">partctl</span><p class="text-xs text-muted">Partições</p></div>
+          <div class="rounded-md border border-line bg-white p-3"><span class="text-accent">localectl</span><p class="text-xs text-muted">Locale/Teclado</p></div>
+          <div class="rounded-md border border-line bg-white p-3"><span class="text-accent">timectl</span><p class="text-xs text-muted">Fuso horário</p></div>
+          <div class="rounded-md border border-line bg-white p-3"><span class="text-accent">usersctl</span><p class="text-xs text-muted">Usuários</p></div>
+          <div class="rounded-md border border-line bg-white p-3"><span class="text-accent">fstabctl</span><p class="text-xs text-muted">fstab</p></div>
+          <div class="rounded-md border border-line bg-white p-3"><span class="text-accent">bootctl</span><p class="text-xs text-muted">Bootloader</p></div>
+          <div class="rounded-md border border-line bg-white p-3"><span class="text-accent">systemid</span><p class="text-xs text-muted">Hostname</p></div>
+          <div class="rounded-md border border-line bg-white p-3"><span class="text-accent">sysconfig</span><p class="text-xs text-muted">Config sistema</p></div>
+          <div class="rounded-md border border-line bg-white p-3"><span class="text-accent">distroinfo</span><p class="text-xs text-muted">OS release</p></div>
         </div>
       </div>
     </div>

@@ -20,73 +20,126 @@ const navLabels: Record<string, Record<string, string>> = {
   pt: { historia: 'História', filosofia: 'Filosofia', arquitectura: 'Arquitetura', blog: 'Blog', proyectos: 'Projetos', descargas: 'Downloads', repositorio: 'Repositório' }
 };
 const t = navLabels[currentLang] || navLabels.es;
+const menuLabel =
+  { es: 'Abrir menú', en: 'Open menu', pt: 'Abrir menu' }[currentLang] ?? 'Abrir menú';
 const sourcesPortal = 'https://neonatox-sources.gitlab.io/';
-const id = 'h-' + Math.random().toString(36).slice(2, 7);
+const menuId = 'site-menu';
+const path = Astro.url.pathname;
+
+// Enlaces internos: el orden va de lo general a lo concreto y el último
+// grupo (Proyectos, Blog, Descargas) es el que más se consulta.
+const links = (['historia', 'filosofia', 'arquitectura', 'proyectos', 'blog', 'descargas'] as const).map((key) => {
+  const href = `/${currentLang}/${key}`;
+  return {
+    key,
+    href,
+    label: t[key],
+    active: key === 'blog' ? path.startsWith(`/${currentLang}/blog`) : path === href || path.startsWith(`${href}/`),
+  };
+});
 ---
 
-<header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-200">
-  <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-    <a href={`/${currentLang}/`} class="flex items-center gap-2">
-      <img src="/logo.png" alt="Neonatox" class="h-8 w-auto" />
+<header class="sticky top-0 z-50 border-b border-line bg-white/85 backdrop-blur">
+  <div class="shell flex h-16 items-center justify-between gap-4">
+    <a href={`/${currentLang}/`} class="flex shrink-0 items-center gap-2 text-ink" aria-label="Neonatox">
+      <img src="/logo.png" alt="" class="h-7 w-auto" />
+      <span class="hidden text-sm font-semibold tracking-tight sm:inline">Neonatox</span>
     </a>
-    <nav class="hidden md:flex gap-6 text-gray-600 items-center">
-      <a href={`/${currentLang}/historia`}>{t.historia}</a>
-      <a href={`/${currentLang}/filosofia`}>{t.filosofia}</a>
-      <a href={`/${currentLang}/arquitectura`}>{t.arquitectura}</a>
-      <a href={`/${currentLang}/proyectos`} class="text-purple-600 hover:text-purple-300">{t.proyectos}</a>
-      <a href={`/${currentLang}/blog`} class="text-amber-600 hover:text-amber-300">{t.blog}</a>
-      <a href={`/${currentLang}/descargas`} class="text-cyan-500 hover:text-cyan-700">{t.descargas}</a>
+
+    <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Principal">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          aria-current={link.active ? 'page' : undefined}
+          class:list={[
+            'rounded-md px-3 py-2 text-sm transition-colors',
+            link.active ? 'bg-surface font-medium text-ink' : 'text-body hover:bg-surface hover:text-ink',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <div class="hidden lg:block">
+        <LangSwitcher currentLang={currentLang} langLinks={langLinks} />
+      </div>
       <a
         href={sourcesPortal}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1 bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 text-white font-bold px-4 py-2 rounded-lg shadow-md shadow-cyan-500/20 transition-all whitespace-nowrap"
+        class="btn-primary hidden whitespace-nowrap lg:inline-flex"
       >
-        {t.repositorio} <span aria-hidden="true">↗</span>
+        {t.repositorio}
+        <span aria-hidden="true">↗</span>
       </a>
-    </nav>
-    <div class="flex items-center gap-2">
-      <div class="hidden md:block"><LangSwitcher currentLang={currentLang} langLinks={langLinks} /></div>
-      <button id={`${id}-btn`} class="md:hidden w-10 h-10 flex items-center justify-center text-gray-600 hover:text-gray-900 focus:outline-none" aria-label="Menu">
-        <svg id={`${id}-icon`} class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      <button
+        id={`${menuId}-btn`}
+        type="button"
+        class="flex h-10 w-10 items-center justify-center rounded-lg text-body transition-colors hover:bg-surface hover:text-ink lg:hidden"
+        aria-label={menuLabel}
+        aria-controls={menuId}
+        aria-expanded="false"
+      >
+        <svg id={`${menuId}-icon`} class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
     </div>
   </div>
-  <div id={`${id}-menu`} class="md:hidden hidden border-t border-gray-200 bg-white/95 backdrop-blur">
-    <div class="px-4 py-4 flex flex-col gap-3 text-gray-600">
-      <a href={`/${currentLang}/historia`} class="py-2">{t.historia}</a>
-      <a href={`/${currentLang}/filosofia`} class="py-2">{t.filosofia}</a>
-      <a href={`/${currentLang}/arquitectura`} class="py-2">{t.arquitectura}</a>
-      <a href={`/${currentLang}/proyectos`} class="py-2 text-purple-600">{t.proyectos}</a>
-      <a href={`/${currentLang}/blog`} class="py-2 text-amber-600">{t.blog}</a>
-      <a href={`/${currentLang}/descargas`} class="py-2 text-cyan-400">{t.descargas}</a>
+
+  <div id={menuId} class="hidden border-t border-line bg-white lg:hidden">
+    <div class="shell flex flex-col gap-1 py-4">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          aria-current={link.active ? 'page' : undefined}
+          class:list={[
+            'rounded-lg px-3 py-2.5 text-sm transition-colors',
+            link.active ? 'bg-surface font-medium text-ink' : 'text-body hover:bg-surface hover:text-ink',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
       <a
         href={sourcesPortal}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-1 bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 text-white font-bold px-4 py-3 rounded-lg shadow-md shadow-cyan-500/20 transition-all"
+        class="btn-primary mt-2 w-full"
       >
-        {t.repositorio} <span aria-hidden="true">↗</span>
+        {t.repositorio}
+        <span aria-hidden="true">↗</span>
       </a>
-      <div class="pt-2 border-t border-gray-200"><LangSwitcher currentLang={currentLang} langLinks={langLinks} /></div>
+      <div class="mt-3 border-t border-line pt-3">
+        <LangSwitcher currentLang={currentLang} langLinks={langLinks} />
+      </div>
     </div>
   </div>
 </header>
 
-<script define:vars={{ id }}>
-(function() {
-  const btn = document.getElementById(id + '-btn');
-  const menu = document.getElementById(id + '-menu');
-  const icon = document.getElementById(id + '-icon');
-  if (!btn || !menu || !icon) return;
-  btn.addEventListener('click', function() {
-    const open = menu.classList.toggle('hidden');
-    btn.setAttribute('aria-expanded', String(!open));
-    icon.innerHTML = open
-      ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>'
-      : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>';
-  });
-})();
+<script>
+  // Menú móvil: un único listener por página, sin IDs aleatorios.
+  (function () {
+    const btn = document.getElementById('site-menu-btn');
+    const menu = document.getElementById('site-menu');
+    const icon = document.getElementById('site-menu-icon');
+    if (!btn || !menu || !icon) return;
+
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', String(open));
+      icon.innerHTML = open
+        ? '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>'
+        : '<path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>';
+    };
+
+    btn.addEventListener('click', () => {
+      setOpen(menu.classList.contains('hidden'));
+    });
+
+    // Si se navega con el menú abierto, no deja el panel abierto al volver.
+    window.addEventListener('pageshow', () => setOpen(false));
+  })();
 </script>

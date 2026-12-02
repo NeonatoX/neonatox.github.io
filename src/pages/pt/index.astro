@@ -4,6 +4,29 @@ import PackageStats from '../../components/PackageStats.astro';
 import ScreenshotSlider from '../../components/ScreenshotSlider.astro';
 import { dict } from '../../utils/i18n';
 const t = dict.pt;
+
+const features = [
+  { icon: '🔧', title: t.lfsBased, desc: t.lfsBasedDesc },
+  { icon: '📦', title: t.nhopkgMgr, desc: t.nhopkgMgrDesc },
+  { icon: '⚙️', title: t.systemdInit, desc: t.systemdInitDesc },
+  { icon: '🔄', title: t.multilib, desc: t.multilibDesc },
+  { icon: '📡', title: t.rollingRelease, desc: t.rollingReleaseDesc },
+  { icon: '🔍', title: t.transparentPack, desc: t.transparentPackDesc },
+];
+
+const principles = [
+  { n: '01', title: 'Transparente', desc: 'Cada pacote é um documento. Abra o *.srcnho, no arquivo nhoid, e veja exatamente o que faz, quais dependências tem, como integra com o sistema.' },
+  { n: '02', title: 'Educacional', desc: 'Ler um PKG é como fazer uma masterclass. Você entende não apenas o que instala, mas como e por quê.' },
+  { n: '03', title: 'Nativo', desc: 'nhopkg é nosso gerenciador de pacotes. Próprio, minimalista, projetado para ensinar enquanto instala.' },
+  { n: '04', title: 'Do LFS', desc: 'Tudo começou em /tools. Toolchain compilado do zero. A cadeia de construção é visível, sem segredos.' },
+];
+
+const audience = [
+  { title: t.learners, desc: t.learnersDesc },
+  { title: t.packagers, desc: t.packagersDesc },
+  { title: t.lfsEnthusiasts, desc: t.lfsEnthusiastsDesc },
+  { title: t.systemBuilders, desc: t.systemBuildersDesc },
+];
 ---
 
 <BaseLayout
@@ -20,180 +43,147 @@ const t = dict.pt;
   ]}
 >
   <!-- HERO -->
-  <section class="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-b from-gray-50 via-gray-50 to-gray-100"></div>
-    <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 2px 2px, rgba(0,245,255,0.3) 1px, transparent 0); background-size: 40px 40px;"></div>
-    
-    <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
-      <h1 class="text-5xl md:text-7xl font-bold mb-6">
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
-          {t.heroTitle}
-        </span>
-      </h1>
-      <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
-        {t.heroDesc}
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-6">
-        <a href="/pt/ruta-constructor" class="bg-cyan-500 hover:bg-cyan-400 text-white font-bold text-lg px-8 py-4 rounded-lg transition-all transform hover:scale-105">
-          {t.ctaStart}
-        </a>
-        <a href="/pt/arquitectura" class="border-2 border-cyan-500 text-cyan-400 hover:bg-cyan-500/10 font-bold text-lg px-8 py-4 rounded-lg transition-all">
-          {t.ctaArch}
-        </a>
-      </div>
-      <div class="flex gap-6 justify-center text-sm text-gray-500">
-        <a href="https://gitlab.com/neonatox-sources" target="_blank" class="text-gray-500 hover:text-cyan-400 transition-colors">→ {t.githubLink}</a>
-        <a href="https://gitlab.com/neonatox-sources/neonatox-nhopkg" target="_blank" class="text-gray-500 hover:text-cyan-400 transition-colors">→ nhopkg</a>
-        <a href="https://gitlab.com/neonatox-sources/neonatox-live-boot" target="_blank" class="text-gray-500 hover:text-cyan-400 transition-colors">→ Live Boot</a>
+  <section class="relative overflow-hidden border-b border-line">
+    <div class="absolute inset-0 bg-gradient-to-b from-white to-surface"></div>
+    <div
+      class="absolute inset-0 opacity-30"
+      style="background-image: radial-gradient(circle at 2px 2px, rgba(14,116,144,0.18) 1px, transparent 0); background-size: 32px 32px;"
+    >
+    </div>
+
+    <div class="shell relative py-16 md:py-24">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="eyebrow mb-4">Neonatox Linux</p>
+        <h1 class="display">
+          <span class="bg-gradient-to-r from-cyan-600 to-purple-600 bg-clip-text text-transparent">
+            {t.heroTitle}
+          </span>
+        </h1>
+        <p class="lead mx-auto mt-6 max-w-2xl">{t.heroDesc}</p>
+
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href="/pt/ruta-constructor" class="btn-primary">{t.ctaStart}</a>
+          <a href="/pt/arquitectura" class="btn-secondary">{t.ctaArch}</a>
+        </div>
+
+        <div class="meta mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <a href="https://gitlab.com/neonatox-sources" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-accent">
+            {t.githubLink} ↗
+          </a>
+          <a href="https://gitlab.com/neonatox-sources/neonatox-nhopkg" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-accent">
+            nhopkg ↗
+          </a>
+          <a href="https://gitlab.com/neonatox-sources/neonatox-live-boot" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-accent">
+            Live Boot ↗
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- O QUE É NEONATOX -->
-  <section class="py-24 px-4 bg-gray-50">
-    <div class="max-w-4xl mx-auto">
-      <h2 class="text-3xl font-bold text-center mb-8 text-gray-900">{t.queEsNeonatox}</h2>
-      <p class="text-xl text-center text-gray-600 mb-12 max-w-3xl mx-auto">{t.queEsDesc}</p>
-      
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
-        <div class="bg-white p-5 rounded-lg border border-gray-200 text-center">
-          <div class="text-cyan-400 text-2xl mb-2">🔧</div>
-          <h3 class="text-gray-900 font-semibold mb-1">{t.lfsBased}</h3>
-          <p class="text-gray-500 text-sm">{t.lfsBasedDesc}</p>
-        </div>
-        <div class="bg-white p-5 rounded-lg border border-gray-200 text-center">
-          <div class="text-cyan-400 text-2xl mb-2">📦</div>
-          <h3 class="text-gray-900 font-semibold mb-1">{t.nhopkgMgr}</h3>
-          <p class="text-gray-500 text-sm">{t.nhopkgMgrDesc}</p>
-        </div>
-        <div class="bg-white p-5 rounded-lg border border-gray-200 text-center">
-          <div class="text-cyan-400 text-2xl mb-2">⚙️</div>
-          <h3 class="text-gray-900 font-semibold mb-1">{t.systemdInit}</h3>
-          <p class="text-gray-500 text-sm">{t.systemdInitDesc}</p>
-        </div>
-        <div class="bg-white p-5 rounded-lg border border-gray-200 text-center">
-          <div class="text-cyan-400 text-2xl mb-2">🔄</div>
-          <h3 class="text-gray-900 font-semibold mb-1">{t.multilib}</h3>
-          <p class="text-gray-500 text-sm">{t.multilibDesc}</p>
-        </div>
-        <div class="bg-white p-5 rounded-lg border border-gray-200 text-center">
-          <div class="text-cyan-400 text-2xl mb-2">📡</div>
-          <h3 class="text-gray-900 font-semibold mb-1">{t.rollingRelease}</h3>
-          <p class="text-gray-500 text-sm">{t.rollingReleaseDesc}</p>
-        </div>
-        <div class="bg-white p-5 rounded-lg border border-gray-200 text-center">
-          <div class="text-cyan-400 text-2xl mb-2">🔍</div>
-          <h3 class="text-gray-900 font-semibold mb-1">{t.transparentPack}</h3>
-          <p class="text-gray-500 text-sm">{t.transparentPackDesc}</p>
-        </div>
+  <section class="section bg-surface">
+    <div class="shell">
+      <div class="max-w-2xl">
+        <h2 class="h2">{t.queEsNeonatox}</h2>
+        <p class="lead mt-3">{t.queEsDesc}</p>
+      </div>
+
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {features.map((feature) => (
+          <li class="card">
+            <span class="text-xl grayscale" aria-hidden="true">{feature.icon}</span>
+            <h3 class="mt-3 text-sm font-semibold text-ink">{feature.title}</h3>
+            <p class="meta mt-1">{feature.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- PACOTES + PARA QUEM É -->
+  <section class="section">
+    <div class="shell space-y-12">
+      <div>
+        <h2 class="h2">{t.pkgRuleTitle}</h2>
+
+        <ol class="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          {principles.map((principle) => (
+            <li class="flex gap-4">
+              <span class="font-mono text-sm font-semibold text-accent" aria-hidden="true">{principle.n}</span>
+              <div>
+                <h3 class="h3">{principle.title}</h3>
+                <p class="lead mt-1 text-base">{principle.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <p class="mt-8">
+          <a
+            href="https://neonatox-sources.gitlab.io/packages/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link text-sm font-medium"
+          >
+            Explorar o catálogo de pacotes →
+          </a>
+        </p>
+      </div>
+
+      <div class="border-t border-line pt-12">
+        <h2 class="h2">{t.paraQuien}</h2>
+        <p class="lead mt-2">{t.paraQuienDesc}</p>
+
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {audience.map((item) => (
+            <li class="card-muted">
+              <h3 class="h3">{item.title}</h3>
+              <p class="meta mt-1">{item.desc}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- FILOSOFIA / PACOTES -->
-  <section class="py-24 px-4">
-    <div class="max-w-4xl mx-auto">
-      <h2 class="text-3xl font-bold text-center mb-12">
-        <span class="text-purple-600">{t.pkgRuleTitle}</span>
-      </h2>
-      
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="bg-gray-100 p-6 rounded-xl border border-gray-200 hover:border-cyan-500/50 transition-colors">
-          <div class="text-cyan-400 text-4xl font-mono mb-4">01</div>
-          <h3 class="text-xl font-semibold text-gray-900 mb-3">Transparente</h3>
-          <p class="text-gray-500">Cada pacote é um documento. Abra o *.srcnho, no arquivo nhoid, e veja exatamente o que faz, quais dependências tem, como integra com o sistema.</p>
-        </div>
-        
-        <div class="bg-gray-100 p-6 rounded-xl border border-gray-200 hover:border-cyan-500/50 transition-colors">
-          <div class="text-cyan-400 text-4xl font-mono mb-4">02</div>
-          <h3 class="text-xl font-semibold text-gray-900 mb-3">Educacional</h3>
-          <p class="text-gray-500">Ler um PKG é como fazer uma masterclass. Você entende não apenas o que instala, mas como e por quê.</p>
-        </div>
-        
-        <div class="bg-gray-100 p-6 rounded-xl border border-gray-200 hover:border-cyan-500/50 transition-colors">
-          <div class="text-cyan-400 text-4xl font-mono mb-4">03</div>
-          <h3 class="text-xl font-semibold text-gray-900 mb-3">Nativo</h3>
-          <p class="text-gray-500">nhopkg é nosso gerenciador de pacotes. Próprio, minimalista, projetado para ensinar enquanto instala.</p>
-        </div>
-        
-        <div class="bg-gray-100 p-6 rounded-xl border border-gray-200 hover:border-cyan-500/50 transition-colors">
-          <div class="text-cyan-400 text-4xl font-mono mb-4">04</div>
-          <h3 class="text-xl font-semibold text-gray-900 mb-3">Do LFS</h3>
-          <p class="text-gray-500">Tudo começou em /tools. Toolchain compilado do zero. A cadeia de construção é visível, sem segredos.</p>
-        </div>
-      </div>
-      
-      <div class="text-center mt-12">
-        <a href="https://neonatox-sources.gitlab.io/packages/" target="_blank" rel="noopener noreferrer" class="text-cyan-500 hover:text-cyan-700 text-lg font-medium">
-          Explorar o catálogo de pacotes →
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCREENSHOTS SLIDER -->
-  <section class="py-24 px-4 bg-gray-50">
-    <div class="max-w-4xl mx-auto text-center">
-      <h2 class="text-3xl font-bold text-gray-900 mb-8">Neonatox em ação</h2>
-      <ScreenshotSlider />
-    </div>
-  </section>
-
-  <!-- PARA QUEM É -->
-  <section class="py-24 px-4">
-    <div class="max-w-4xl mx-auto">
-      <h2 class="text-3xl font-bold text-center mb-4 text-gray-900">{t.paraQuien}</h2>
-      <p class="text-center text-gray-600 mb-12">{t.paraQuienDesc}</p>
-      
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="bg-gray-100 p-6 rounded-xl border border-gray-200">
-          <h3 class="text-lg font-semibold text-cyan-400 mb-2">{t.learners}</h3>
-          <p class="text-gray-500 text-sm">{t.learnersDesc}</p>
-        </div>
-        <div class="bg-gray-100 p-6 rounded-xl border border-gray-200">
-          <h3 class="text-lg font-semibold text-cyan-400 mb-2">{t.packagers}</h3>
-          <p class="text-gray-500 text-sm">{t.packagersDesc}</p>
-        </div>
-        <div class="bg-gray-100 p-6 rounded-xl border border-gray-200">
-          <h3 class="text-lg font-semibold text-cyan-400 mb-2">{t.lfsEnthusiasts}</h3>
-          <p class="text-gray-500 text-sm">{t.lfsEnthusiastsDesc}</p>
-        </div>
-        <div class="bg-gray-100 p-6 rounded-xl border border-gray-200">
-          <h3 class="text-lg font-semibold text-cyan-400 mb-2">{t.systemBuilders}</h3>
-          <p class="text-gray-500 text-sm">{t.systemBuildersDesc}</p>
-        </div>
+  <!-- SCREENSHOTS -->
+  <section class="section border-y border-line bg-surface">
+    <div class="shell">
+      <h2 class="h2 text-center">Neonatox em ação</h2>
+      <div class="mt-8">
+        <ScreenshotSlider lang="pt" />
       </div>
     </div>
   </section>
 
   <!-- HISTÓRIA + CTA -->
-  <section class="py-24 px-4 bg-gray-50">
-    <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-      <div class="text-center md:text-left">
-        <h2 class="text-3xl font-bold mb-6 text-gray-900">A história do Neonatox</h2>
-        <p class="text-lg text-gray-600 mb-6">
-          O Neonatox não nasceu porque o Linux estava quebrado. Nasceu porque eu queria entendê-lo. Do Mandriva ao LFS, da pausa ao retorno em 2023. Uma distribuição construída peça por peça para entender como tudo se encaixa.
-        </p>
-        <a href="/pt/historia" class="text-cyan-500 hover:text-cyan-700 text-lg font-medium">
-          Leia a história completa →
-        </a>
-      </div>
-      <div class="text-center md:text-left border-t md:border-t-0 md:border-l border-gray-200 pt-8 md:pt-0 md:pl-12">
-        <h2 class="text-3xl font-bold mb-6 text-gray-900">Pronto para construir seu sistema?</h2>
-        <p class="text-xl text-gray-600 mb-8">
-          Não há atalhos. Mas você tem o mapa.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="/pt/ruta-constructor" class="bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-bold text-lg px-8 py-4 rounded-lg transition-all transform hover:scale-105 text-center">
-            Começar agora
-          </a>
-          <a href="/pt/proyectos" class="border-2 border-purple-500 text-purple-600 hover:bg-purple-500/10 font-bold text-lg px-8 py-4 rounded-lg transition-all text-center">
-            Ver projetos
-          </a>
+  <section class="section">
+    <div class="shell">
+      <div class="grid items-start gap-10 md:grid-cols-2">
+        <div>
+          <h2 class="h2">A história do Neonatox</h2>
+          <p class="lead mt-3">
+            O Neonatox não nasceu porque o Linux estava quebrado. Nasceu porque eu queria entendê-lo. Do Mandriva ao LFS, da pausa ao retorno em 2023. Uma distribuição construída peça por peça para entender como tudo se encaixa.
+          </p>
+          <p class="mt-4">
+            <a href="/pt/historia" class="link text-sm font-medium">Leia a história completa →</a>
+          </p>
         </div>
+
+        <div class="callout-accent">
+          <h2 class="h2">Pronto para construir seu sistema?</h2>
+          <p class="lead mt-2">Não há atalhos. Mas você tem o mapa.</p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a href="/pt/ruta-constructor" class="btn-primary">Começar agora</a>
+            <a href="/pt/proyectos" class="btn-secondary">Ver projetos</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 border-t border-line pt-8">
+        <PackageStats lang="pt" />
       </div>
     </div>
   </section>
-
-  <PackageStats lang="pt" />
 </BaseLayout>

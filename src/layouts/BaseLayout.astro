@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import type { Locale } from '../utils/blog';
+import '../styles/global.css';
 
 interface Alternate {
   hreflang: string;
@@ -40,6 +41,12 @@ const {
 const site = Astro.site ?? new URL('https://neonatox.github.io');
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, site);
 const imageUrl = new URL(image, site);
+
+const skipLabel: Record<Locale, string> = {
+  es: 'Saltar al contenido',
+  en: 'Skip to content',
+  pt: 'Pular para o conteúdo',
+};
 ---
 
 <!DOCTYPE html>
@@ -57,6 +64,7 @@ const imageUrl = new URL(image, site);
     <title>{title} | Neonatox</title>
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="preconnect" href="https://gitlab.com" crossorigin />
     <meta property="og:site_name" content="Neonatox" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
@@ -75,9 +83,15 @@ const imageUrl = new URL(image, site);
     )}
     <slot name="head" />
   </head>
-  <body class="bg-white text-gray-900 min-h-screen flex flex-col">
+  <body class="flex min-h-screen flex-col bg-white text-body">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-lg"
+    >
+      {skipLabel[lang]}
+    </a>
     <Header langLinks={langLinks} />
-    <main class="flex-1">
+    <main id="contenido" class="flex-1">
       <slot />
     </main>
     <Footer />

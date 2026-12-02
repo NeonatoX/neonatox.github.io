@@ -5,80 +5,80 @@ const t = dict.es;
 ---
 
 <BaseLayout title="Bootstrap - Instalador del sistema" description="Scripts para instalar Neonatox desde cualquier distro Linux" lang="es">
-  <section class="py-20 px-4">
-    <div class="max-w-4xl mx-auto">
-      <div class="flex items-center gap-4 mb-8">
-        <a href="/es/proyectos" class="text-cyan-500 hover:text-cyan-700">← Proyectos</a>
+  <section class="section">
+    <div class="content">
+      <div class="mb-6 flex items-center gap-4">
+        <a href="/es/proyectos" class="link">← Proyectos</a>
       </div>
 
-      <div class="flex items-center gap-4 mb-8">
-        <div class="w-16 h-16 bg-emerald-500/20 rounded-xl flex items-center justify-center text-4xl">🚀</div>
+      <div class="mb-6 flex items-center gap-4">
+        <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-surface text-3xl grayscale">🚀</div>
         <div>
-          <h1 class="text-4xl font-bold text-emerald-600">{t.bootstrapTitle}</h1>
-          <p class="text-xl text-emerald-600/70">{t.bootstrapSubtitle}</p>
+          <h1 class="h1">{t.bootstrapTitle}</h1>
+          <p class="lead mt-1">{t.bootstrapSubtitle}</p>
         </div>
       </div>
 
-      <div class="flex gap-4 mb-8">
-        <a href="https://github.com/neonatox/neonatox-bootstrap" target="_blank" class="bg-emerald-500 hover:bg-emerald-400 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
+      <div class="mb-6 flex flex-wrap items-center gap-3">
+        <a href="https://github.com/neonatox/neonatox-bootstrap" target="_blank" class="btn-primary">
           {t.verRepos} →
         </a>
       </div>
 
-      <div class="prose max-w-none">
-        <div class="bg-gray-100 p-6 rounded-lg border border-gray-200 mb-8">
-          <h2 class="text-2xl font-semibold text-emerald-300 mb-4">Descripción</h2>
-          <p class="text-gray-600">
+      <div class="space-y-6">
+        <div class="card-muted">
+          <h2 class="h2 mb-3">Descripción</h2>
+          <p class="text-body">
             <strong>Neonatox Bootstrap</strong> es un script ejecutable que permite instalar Neonatox desde
             cualquier distribución GNU/Linux existente. Crea toda la jerarquía del sistema de archivos,
             compila e instala el gestor de paquetes <strong>nhopkg</strong>, genera la configuración dinámica
             del sistema (fstab, hostname, timezone, locale) e instala los paquetes base.
           </p>
-          <p class="text-gray-600 mt-4">
+          <p class="mt-4 text-body">
             Además, soporta la instalación de tres entornos de escritorio completos: <strong>KDE</strong>
             (KF6+Plasma), <strong>GNOME</strong> y <strong>XFCE</strong>, incluyendo sus aplicaciones
             principales y configuración de servicios.
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-6 mb-8">
-          <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-            <h3 class="text-xl font-semibold text-emerald-300 mb-4">Comandos</h3>
-            <table class="w-full text-sm">
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="card">
+            <h3 class="h3 mb-3">Comandos</h3>
+            <table class="table-clean">
               <thead>
-                <tr class="border-b border-gray-200">
-                  <th class="text-left py-2 text-gray-500">Comando</th>
-                  <th class="text-left py-2 text-gray-500">Descripción</th>
+                <tr>
+                  <th>Comando</th>
+                  <th>Descripción</th>
                 </tr>
               </thead>
               <tbody>
-                <tr class="border-b border-gray-200">
-                  <td class="py-2 text-emerald-600">core</td>
-                  <td class="py-2 text-gray-600">Sistema base: directorios, nhopkg, configuración, paquetes core</td>
-                </tr>
-                <tr class="border-b border-gray-200">
-                  <td class="py-2 text-emerald-600">kde</td>
-                  <td class="py-2 text-gray-600">Escritorio KDE + desktop-common</td>
-                </tr>
-                <tr class="border-b border-gray-200">
-                  <td class="py-2 text-emerald-600">gnome</td>
-                  <td class="py-2 text-gray-600">Escritorio GNOME + desktop-common</td>
-                </tr>
-                <tr class="border-b border-gray-200">
-                  <td class="py-2 text-emerald-600">xfce</td>
-                  <td class="py-2 text-gray-600">Escritorio XFCE + desktop-common</td>
+                <tr>
+                  <td class="font-mono text-accent">core</td>
+                  <td>Sistema base: directorios, nhopkg, configuración, paquetes core</td>
                 </tr>
                 <tr>
-                  <td class="py-2 text-emerald-600">chroot</td>
-                  <td class="py-2 text-gray-600">Shell interactivo dentro del sistema destino</td>
+                  <td class="font-mono text-accent">kde</td>
+                  <td>Escritorio KDE + desktop-common</td>
+                </tr>
+                <tr>
+                  <td class="font-mono text-accent">gnome</td>
+                  <td>Escritorio GNOME + desktop-common</td>
+                </tr>
+                <tr>
+                  <td class="font-mono text-accent">xfce</td>
+                  <td>Escritorio XFCE + desktop-common</td>
+                </tr>
+                <tr>
+                  <td class="font-mono text-accent">chroot</td>
+                  <td>Shell interactivo dentro del sistema destino</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-            <h3 class="text-xl font-semibold text-emerald-300 mb-4">Tecnologías</h3>
-            <ul class="space-y-2 text-gray-600">
+          <div class="card">
+            <h3 class="h3 mb-3">Tecnologías</h3>
+            <ul class="space-y-2 text-body">
               <li>✓ Bash script ejecutable principal</li>
               <li>✓ systemd para gestión de servicios</li>
               <li>✓ btrfs con snapshots y systemd-nspawn</li>
@@ -89,27 +89,27 @@ const t = dict.es;
           </div>
         </div>
 
-        <div class="bg-gray-100 p-6 rounded-lg border border-gray-200 mb-8">
-          <h2 class="text-2xl font-semibold text-emerald-300 mb-4">Uso rápido</h2>
-          <div class="space-y-4 text-gray-600">
-            <div class="bg-gray-50 p-4 rounded-lg">
-              <code class="text-emerald-600">sudo ./neonatox-bootstrap -L /mnt core</code>
-              <p class="text-gray-500 text-sm mt-1">Instalar sistema base en /mnt</p>
+        <div class="card-muted">
+          <h2 class="h2 mb-3">Uso rápido</h2>
+          <div class="space-y-4 text-body">
+            <div class="rounded-md bg-surface p-4">
+              <code class="text-accent">sudo ./neonatox-bootstrap -L /mnt core</code>
+              <p class="mt-1 text-sm text-muted">Instalar sistema base en /mnt</p>
             </div>
-            <div class="bg-gray-50 p-4 rounded-lg">
-              <code class="text-emerald-600">sudo ./neonatox-bootstrap -L /mnt -p mipassword kde</code>
-              <p class="text-gray-500 text-sm mt-1">Instalar KDE con contraseña root</p>
+            <div class="rounded-md bg-surface p-4">
+              <code class="text-accent">sudo ./neonatox-bootstrap -L /mnt -p mipassword kde</code>
+              <p class="mt-1 text-sm text-muted">Instalar KDE con contraseña root</p>
             </div>
-            <div class="bg-gray-50 p-4 rounded-lg">
-              <code class="text-emerald-600">sudo ./neonatox-bootstrap -L /mnt --hostname neonbox --locale es_ES.UTF-8 core</code>
-              <p class="text-gray-500 text-sm mt-1">Instalar con hostname y locale personalizados</p>
+            <div class="rounded-md bg-surface p-4">
+              <code class="text-accent">sudo ./neonatox-bootstrap -L /mnt --hostname neonbox --locale es_ES.UTF-8 core</code>
+              <p class="mt-1 text-sm text-muted">Instalar con hostname y locale personalizados</p>
             </div>
           </div>
         </div>
 
-        <div class="bg-gray-100 p-6 rounded-lg border border-gray-200 mb-8">
-          <h2 class="text-2xl font-semibold text-emerald-300 mb-4">Estructura del proyecto</h2>
-          <pre is:raw class="bg-gray-100 p-4 rounded-lg text-gray-800 text-sm overflow-x-auto">neonatox-bootstrap          # ejecutable principal (bash)
+        <div class="card-muted">
+          <h2 class="h2 mb-3">Estructura del proyecto</h2>
+          <pre is:raw class="overflow-x-auto rounded-lg border border-line bg-surface p-4 font-mono text-sm leading-relaxed text-ink">neonatox-bootstrap          # ejecutable principal (bash)
 bootstrap/
   data/etc/                 # configuración estática
     {passwd,group,profile,bashrc,os-release,...}
@@ -126,12 +126,12 @@ bootstrap/
 FLUJO.md                    # diagrama de flujo detallado</pre>
         </div>
 
-        <div class="bg-gray-100 p-6 rounded-lg border border-gray-200 mb-8">
-          <h2 class="text-2xl font-semibold text-emerald-300 mb-4">Flujo de ejecución</h2>
-          <p class="text-gray-600 mb-4">
+        <div class="card-muted">
+          <h2 class="h2 mb-3">Flujo de ejecución</h2>
+          <p class="mb-4 text-body">
             El script ejecuta los siguientes pasos de forma secuencial:
           </p>
-          <ol class="space-y-2 text-gray-600 list-decimal list-inside">
+          <ol class="list-decimal space-y-2 pl-5 text-body">
             <li>Creación de la jerarquía de directorios y symlinks del sistema</li>
             <li>Copia de archivos de configuración estáticos</li>
             <li>Clonado, compilación e instalación de nhopkg desde fuente</li>
@@ -144,8 +144,8 @@ FLUJO.md                    # diagrama de flujo detallado</pre>
           </ol>
         </div>
 
-        <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-6">
-          <p class="text-emerald-300">
+        <div class="callout-accent">
+          <p class="text-accent">
             <strong>Filosofía:</strong> Bootstrap no es un instalador mágico. Cada paso es visible y
             modificable. Los archivos de configuración son estáticos y editables. Las listas de paquetes
             son archivos de texto plano. No hay caja negra: todo lo que hace, lo puedes ver y cambiar.

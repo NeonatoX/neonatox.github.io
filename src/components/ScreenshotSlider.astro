@@ -4,6 +4,19 @@ interface Slide {
   alt: string;
 }
 
+interface Props {
+  lang?: 'es' | 'en' | 'pt';
+}
+
+const { lang = 'es' } = Astro.props;
+
+const labels = {
+  es: { prev: 'Anterior', next: 'Siguiente', slide: 'Diapositiva' },
+  en: { prev: 'Previous', next: 'Next', slide: 'Slide' },
+  pt: { prev: 'Anterior', next: 'Próximo', slide: 'Slide' },
+};
+const t = labels[lang] ?? labels.es;
+
 const slides: Slide[] = [
   { src: '/screenshots/gnome50.png', alt: 'GNOME 50' },
   { src: '/screenshots/xfce.png', alt: 'XFCE' },
@@ -14,84 +27,128 @@ const slides: Slide[] = [
 ];
 
 const total = slides.length;
-const id = 'ss-' + Math.random().toString(36).slice(2, 7);
+const id = 'screenshot-slider';
 ---
 
-<div class="relative group" id={id}>
-  <div class="overflow-hidden rounded-xl border border-gray-200">
-    <div class="flex transition-transform duration-500 ease-in-out" id={`${id}-track`} style="transform: translateX(0)">
-      {slides.map(s => (
+<div class="relative" id={id}>
+  <div class="overflow-hidden rounded-card border border-line bg-surface">
+    <div
+      class="flex transition-transform duration-500 ease-in-out"
+      data-track
+      style="transform: translateX(0)"
+    >
+      {slides.map((slide) => (
         <a
-          href={s.src}
+          href={slide.src}
           target="_blank"
-          class="min-w-full block cursor-zoom-in select-none"
+          rel="noopener noreferrer"
+          class="block min-w-full cursor-zoom-in select-none"
           draggable="false"
         >
-          <img src={s.src} alt={s.alt} class="w-full h-auto pointer-events-none" loading="lazy" draggable="false" />
+          <img
+            src={slide.src}
+            alt={slide.alt}
+            class="pointer-events-none h-auto w-full"
+            loading="lazy"
+            draggable="false"
+          />
         </a>
       ))}
     </div>
   </div>
 
-  <button id={`${id}-prev`}
-    class="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/10 border border-gray-300 text-gray-700 hover:bg-gray-200 transition-colors flex items-center justify-center text-2xl opacity-0 group-hover:opacity-100 focus:opacity-100"
-    aria-label="Previous">‹</button>
-  <button id={`${id}-next`}
-    class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/10 border border-gray-300 text-gray-700 hover:bg-gray-200 transition-colors flex items-center justify-center text-2xl opacity-0 group-hover:opacity-100 focus:opacity-100"
-    aria-label="Next">›</button>
+  <button
+    type="button"
+    data-prev
+    class="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white/90 text-xl text-ink shadow-sm backdrop-blur transition-colors hover:bg-white hover:text-accent focus-visible:opacity-100"
+    aria-label={t.prev}
+  >
+    ‹
+  </button>
+  <button
+    type="button"
+    data-next
+    class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white/90 text-xl text-ink shadow-sm backdrop-blur transition-colors hover:bg-white hover:text-accent focus-visible:opacity-100"
+    aria-label={t.next}
+  >
+    ›
+  </button>
 
-  <div class="flex justify-center gap-2 mt-4">
+  <div class="mt-4 flex justify-center gap-2">
     {Array.from({ length: total }, (_, i) => (
       <button
-        class={`w-2.5 h-2.5 rounded-full border border-gray-300 transition-all duration-300 ${i === 0 ? 'bg-cyan-400 border-cyan-400' : 'bg-transparent'}`}
+        type="button"
+        data-dot
         data-index={i}
-        aria-label={`Slide ${i + 1}`}
+        class="h-2.5 w-2.5 rounded-full border border-line bg-surface transition-colors"
+        aria-label={`${t.slide} ${i + 1}`}
+        aria-current={i === 0 ? 'true' : 'false'}
       ></button>
     ))}
   </div>
 </div>
 
 <script define:vars={{ id, total }}>
-(function() {
-  const container = document.getElementById(id);
-  const track = document.getElementById(id + '-track');
-  const prev = document.getElementById(id + '-prev');
-  const next = document.getElementById(id + '-next');
-  const dots = container?.querySelectorAll('[data-index]');
-  if (!track || !container) return;
+  (function () {
+    const container = document.getElementById(id);
+    if (!container) return;
 
-  let current = 0;
-  let autoplayTimer;
+    const track = container.querySelector('[data-track]');
+    const prev = container.querySelector('[data-prev]');
+    const next = container.querySelector('[data-next]');
+    const dots = Array.from(container.querySelectorAll('[data-dot]'));
+    if (!track) return;
 
-  function goTo(index) {
-    if (index < 0) index = total - 1;
-    if (index >= total) index = 0;
-    current = index;
-    track.style.transform = 'translateX(-' + (current * 100) + '%)';
-    dots?.forEach((dot, i) => {
-      dot.classList.toggle('bg-cyan-400', i === current);
-      dot.classList.toggle('border-cyan-400', i === current);
-      dot.classList.toggle('bg-transparent', i !== current);
-    });
-  }
+    let current = 0;
+    let timer;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function start() { stop(); autoplayTimer = setInterval(function() { goTo(current + 1); }, 5000); }
-  function stop() { if (autoplayTimer) clearInterval(autoplayTimer); }
+    function goTo(index) {
+      if (index < 0) index = total - 1;
+      if (index >= total) index = 0;
+      current = index;
+      track.style.transform = 'translateX(-' + current * 100 + '%)';
+      dots.forEach((dot, i) => {
+        const active = i === current;
+        dot.classList.toggle('bg-accent', active);
+        dot.classList.toggle('border-accent', active);
+        dot.classList.toggle('bg-surface', !active);
+        dot.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+    }
 
-  prev?.addEventListener('click', function() { goTo(current - 1); start(); });
-  next?.addEventListener('click', function() { goTo(current + 1); start(); });
-  dots?.forEach(function(dot) {
-    dot.addEventListener('click', function() {
-      goTo(parseInt(dot.getAttribute('data-index') || '0'));
+    function stop() {
+      if (timer) clearInterval(timer);
+    }
+
+    function start() {
+      if (reduceMotion) return;
+      stop();
+      timer = setInterval(() => goTo(current + 1), 5000);
+    }
+
+    prev?.addEventListener('click', () => {
+      goTo(current - 1);
       start();
     });
-  });
+    next?.addEventListener('click', () => {
+      goTo(current + 1);
+      start();
+    });
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        goTo(parseInt(dot.getAttribute('data-index') || '0', 10));
+        start();
+      });
+    });
 
-  container.addEventListener('mouseenter', stop);
-  container.addEventListener('mouseleave', start);
-  container.addEventListener('touchstart', stop);
-  container.addEventListener('touchend', start);
+    container.addEventListener('mouseenter', stop);
+    container.addEventListener('mouseleave', start);
+    container.addEventListener('focusin', stop);
+    container.addEventListener('focusout', start);
+    container.addEventListener('touchstart', stop, { passive: true });
+    container.addEventListener('touchend', start);
 
-  start();
-})();
+    start();
+  })();
 </script>

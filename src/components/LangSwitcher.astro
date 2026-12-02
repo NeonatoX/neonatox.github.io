@@ -22,7 +22,8 @@ const pathLang = Astro.url.pathname.match(/^\/(es|en|pt)(\/|$)/)?.[1] as Locale 
 const active = currentLang ?? pathLang ?? 'es';
 const currentPath = Astro.url.pathname;
 ---
-<div class="flex items-center gap-1 bg-gray-100 rounded-lg p-1">
+
+<div class="inline-flex items-center gap-0.5 rounded-lg border border-line p-0.5" role="group" aria-label="Idioma">
   {langs.map(lang => {
     const isActive = lang.code === active;
     // Si hay langLinks explícitos (posts del blog), úsalos; si no,
@@ -33,13 +34,13 @@ const currentPath = Astro.url.pathname;
     return (
       <a
         href={href}
-        class={`px-2 py-1 text-sm rounded-md transition ${
-          isActive
-            ? 'bg-cyan-500 text-black font-medium'
-            : 'text-gray-600 hover:text-gray-900 hover:bg-gray-200'
-        }`}
+        class:list={[
+          'rounded-md px-2 py-1 text-xs font-medium transition-colors',
+          isActive ? 'bg-accent-soft text-accent' : 'text-muted hover:bg-surface hover:text-ink',
+        ]}
         title={lang.title}
         hreflang={lang.code}
+        aria-current={isActive ? 'true' : undefined}
       >
         {lang.label}
       </a>

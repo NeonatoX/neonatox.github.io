@@ -5,70 +5,70 @@ const t = dict.en;
 ---
 
 <BaseLayout title="Architecture" description="Neonatox architecture: multilayered, transparent, and educational." lang="en">
-  <section class="py-20 px-4">
-    <div class="max-w-4xl mx-auto">
-      <h1 class="text-4xl font-bold text-cyan-400 mb-8">System Architecture</h1>
-      <p class="text-xl text-gray-600 mb-12">
+  <section class="section">
+    <div class="content">
+      <h1 class="h1 mb-6">System Architecture</h1>
+      <p class="lead mb-10">
         Neonatox builds on Linux From Scratch with systemd as init and a native package manager. Here's the full map.
       </p>
 
-      <div class="bg-gray-100 p-8 rounded-xl border border-gray-200 mb-12">
-        <h2 class="text-2xl font-semibold text-cyan-700 mb-6 text-center">System Layers</h2>
+      <div class="card-muted mb-10">
+        <h2 class="h2 mb-6 text-center">System Layers</h2>
         
         <div class="space-y-4">
           <div class="flex items-center gap-4">
-            <div class="w-32 text-right text-gray-500 font-mono text-sm">Applications</div>
-            <div class="flex-1 bg-purple-500/20 border border-purple-500/50 rounded p-3 text-center text-purple-300">GUI Apps, CLI tools, Services</div>
+            <div class="w-28 shrink-0 text-right font-mono text-xs text-muted sm:w-32 sm:text-sm">Applications</div>
+            <div class="layer flex-1 text-center">GUI Apps, CLI tools, Services</div>
           </div>
           <div class="flex items-center gap-4">
-            <div class="w-32 text-right text-gray-500 font-mono text-sm">nhopkg</div>
-            <div class="flex-1 bg-cyan-500/20 border border-cyan-500/50 rounded p-3 text-center text-cyan-700">Native package manager</div>
+            <div class="w-28 shrink-0 text-right font-mono text-xs text-muted sm:w-32 sm:text-sm">nhopkg</div>
+            <div class="layer flex-1 text-center">Native package manager</div>
           </div>
           <div class="flex items-center gap-4">
-            <div class="w-32 text-right text-gray-500 font-mono text-sm">Systemd</div>
-            <div class="flex-1 bg-yellow-500/20 border border-yellow-500/50 rounded p-3 text-center text-yellow-300">Init + Services + Logging</div>
+            <div class="w-28 shrink-0 text-right font-mono text-xs text-muted sm:w-32 sm:text-sm">Systemd</div>
+            <div class="layer flex-1 text-center">Init + Services + Logging</div>
           </div>
           <div class="flex items-center gap-4">
-            <div class="w-32 text-right text-gray-500 font-mono text-sm">Glibc + Toolchain</div>
-            <div class="flex-1 bg-green-500/20 border border-green-500/50 rounded p-3 text-center text-green-300">libc, gcc, binutils, make</div>
+            <div class="w-28 shrink-0 text-right font-mono text-xs text-muted sm:w-32 sm:text-sm">Glibc + Toolchain</div>
+            <div class="layer flex-1 text-center">libc, gcc, binutils, make</div>
           </div>
           <div class="flex items-center gap-4">
-            <div class="w-32 text-right text-gray-500 font-mono text-sm">Linux Kernel</div>
-            <div class="flex-1 bg-red-500/20 border border-red-500/50 rounded p-3 text-center text-red-300">Kernel 6.x (custom build)</div>
+            <div class="w-28 shrink-0 text-right font-mono text-xs text-muted sm:w-32 sm:text-sm">Linux Kernel</div>
+            <div class="layer flex-1 text-center">Kernel 6.x (custom build)</div>
           </div>
         </div>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-8 mb-12">
-        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-          <h3 class="text-xl font-semibold text-cyan-700 mb-4">Init: systemd</h3>
-          <p class="text-gray-500 text-sm">
+      <div class="mb-10 grid gap-4 md:grid-cols-2">
+        <div class="card">
+          <h3 class="h3 mb-3">Init: systemd</h3>
+          <p class="meta">
             We don't reinvent the wheel. systemd is the most documented, most tested init with the largest ecosystem.
             Neonatox integrates it completely: services, sockets, timers, sysusers, tmpfiles.
           </p>
         </div>
         
-        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-          <h3 class="text-xl font-semibold text-cyan-700 mb-4">Manager: nhopkg</h3>
-          <p class="text-gray-500 text-sm">
+        <div class="card">
+          <h3 class="h3 mb-3">Manager: nhopkg</h3>
+          <p class="meta">
             Native, minimal, transparent. <code>.nhopkg</code> format with lifecycle functions:
             <code>nbuild()</code>, <code>ninstall()</code>, <code>npostinstall()</code>, <code>npostremove()</code>.
             Every package is a masterclass.
           </p>
         </div>
 
-        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-          <h3 class="text-xl font-semibold text-cyan-700 mb-4">Multilib</h3>
-          <p class="text-gray-500 text-sm">
+        <div class="card">
+          <h3 class="h3 mb-3">Multilib</h3>
+          <p class="meta">
             Architecture x86_64 + i686. We don't choose: we support both.
             Compilation with <code>CFLAGS="-O2 -march=x86-64 -mtune=generic"</code> for 64-bit,
             multilib GCC for 32-bit when needed.
           </p>
         </div>
 
-        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
-          <h3 class="text-xl font-semibold text-cyan-700 mb-4">LFS Base</h3>
-          <p class="text-gray-500 text-sm">
+        <div class="card">
+          <h3 class="h3 mb-3">LFS Base</h3>
+          <p class="meta">
             Everything starts from /tools. Static toolchain, then dynamic.
             Each package builds on the previous one. The trust chain is visible,
             no black magic.
@@ -77,61 +77,61 @@ const t = dict.en;
       </div>
 
       <div class="overflow-x-auto mb-12">
-        <table class="w-full text-sm">
+        <table class="table-clean">
           <thead>
-            <tr class="border-b border-gray-200">
-              <th class="text-left py-3 px-4 text-gray-500">Feature</th>
-              <th class="text-center py-3 px-4 text-purple-600">Neonatox</th>
-              <th class="text-center py-3 px-4 text-gray-500">Debian</th>
-              <th class="text-center py-3 px-4 text-gray-500">Arch</th>
-              <th class="text-center py-3 px-4 text-gray-500">Gentoo</th>
+            <tr>
+              <th>Feature</th>
+              <th class="text-center text-accent">Neonatox</th>
+              <th class="text-center">Debian</th>
+              <th class="text-center">Arch</th>
+              <th class="text-center">Gentoo</th>
             </tr>
           </thead>
           <tbody>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4 text-gray-600">Native package manager</td>
-              <td class="text-center py-3 px-4 text-cyan-400">nhopkg</td>
-              <td class="text-center py-3 px-4 text-gray-400">dpkg</td>
-              <td class="text-center py-3 px-4 text-gray-400">pacman</td>
-              <td class="text-center py-3 px-4 text-gray-400">portage</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4 text-gray-600">Reproducible build</td>
-              <td class="text-center py-3 px-4 text-cyan-400">✓</td>
-              <td class="text-center py-3 px-4">-</td>
-              <td class="text-center py-3 px-4">-</td>
-              <td class="text-center py-3 px-4">✓</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4 text-gray-600">Docs in every package</td>
-              <td class="text-center py-3 px-4 text-cyan-400">✓</td>
-              <td class="text-center py-3 px-4">-</td>
-              <td class="text-center py-3 px-4">-</td>
-              <td class="text-center py-3 px-4">-</td>
-            </tr>
-            <tr class="border-b border-gray-200">
-              <td class="py-3 px-4 text-gray-600">LFS Base</td>
-              <td class="text-center py-3 px-4 text-cyan-400">✓</td>
-              <td class="text-center py-3 px-4">-</td>
-              <td class="text-center py-3 px-4">-</td>
-              <td class="text-center py-3 px-4">-</td>
+            <tr>
+              <td>Native package manager</td>
+              <td class="text-center text-accent">nhopkg</td>
+              <td class="text-center">dpkg</td>
+              <td class="text-center">pacman</td>
+              <td class="text-center">portage</td>
             </tr>
             <tr>
-              <td class="py-3 px-4 text-gray-600">Multilib</td>
-              <td class="text-center py-3 px-4 text-cyan-400">✓</td>
-              <td class="text-center py-3 px-4">✓</td>
-              <td class="text-center py-3 px-4">-</td>
-              <td class="text-center py-3 px-4">✓</td>
+              <td>Reproducible build</td>
+              <td class="text-center text-accent">✓</td>
+              <td class="text-center">-</td>
+              <td class="text-center">-</td>
+              <td class="text-center">✓</td>
+            </tr>
+            <tr>
+              <td>Docs in every package</td>
+              <td class="text-center text-accent">✓</td>
+              <td class="text-center">-</td>
+              <td class="text-center">-</td>
+              <td class="text-center">-</td>
+            </tr>
+            <tr>
+              <td>LFS Base</td>
+              <td class="text-center text-accent">✓</td>
+              <td class="text-center">-</td>
+              <td class="text-center">-</td>
+              <td class="text-center">-</td>
+            </tr>
+            <tr>
+              <td>Multilib</td>
+              <td class="text-center text-accent">✓</td>
+              <td class="text-center">✓</td>
+              <td class="text-center">-</td>
+              <td class="text-center">✓</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="flex gap-4">
-        <a href="https://neonatox-sources.gitlab.io/packages/" target="_blank" rel="noopener noreferrer" class="bg-cyan-500 hover:bg-cyan-400 text-white font-semibold px-6 py-3 rounded-lg transition-colors">
+        <a href="https://neonatox-sources.gitlab.io/packages/" target="_blank" rel="noopener noreferrer" class="btn-primary">
           See packages
         </a>
-        <a href="/en/ruta-constructor" class="border border-cyan-500 text-cyan-400 hover:bg-cyan-500/10 font-semibold px-6 py-3 rounded-lg transition-colors">
+        <a href="/en/ruta-constructor" class="btn-secondary">
           Start building
         </a>
       </div>
